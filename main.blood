@@ -1,0 +1,71 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_valuematrix
+
+fn hex(bytes: [u8]) -> str {
+    let s: str = ""
+    std.enc.push_hex(mut s, bytes, bytes.len())
+    s
+}
+
+/// Count CBOR bytes for the two-entry map {name: ada, score: -7}.
+pub fn cbor_bytes() -> u64 {
+    let enc = cbor.Encoder.new()
+    enc.map(2u64)
+    enc.text("name")
+    enc.text("ada")
+    enc.text("score")
+    enc.i64(-7i64)
+    enc.finish().view_of().len()
+}
+
+/// Count MessagePack bytes for the same two-entry map.
+pub fn msgpack_bytes() -> u64 fails { msgpack.Error } {
+    let w = msgpack.Writer.new()
+    w.write_map_len(2u32)
+    w.write_str("name")?
+    w.write_str("ada")?
+    w.write_str("score")?
+    w.write_int64(-7i64)
+    w.finish().view_of().len()
+}
+
+pub fn main() fails { std.sys.IoError, std.json.Bad, toml.Error, msgpack.Error } {
+    provide { std.sys.Host } {
+        let json = std.json.format_pretty("{\"name\":\"ada\",\"score\":-7}")?
+        std.sys.Stdio.write_out("json    ${json.len()} B\n")?
+        let toml_text = toml.format("name = 'ada'\nscore = -7\n")?
+        std.sys.Stdio.write_out("toml    ${toml_text.len()} B\n")?
+        std.sys.Stdio.write_out("cbor    ${cbor_bytes()} B\n")?
+        let mb = msgpack_bytes()?
+        std.sys.Stdio.write_out("msgpack ${mb} B\n")?
+    }
+}
+
+test "cbor and msgpack encode the same map to compact definite forms" {
+    let c = cbor_bytes()
+    let m = msgpack_bytes()?
+    assert c > 0
+    assert m > 0
+    assert c < 100
+    assert m < 100
+}
+
+test "the cbor map decodes back to the original values" {
+    let enc = cbor.Encoder.new()
+    enc.map(2u64)
+    enc.text("name")
+    enc.text("ada")
+    enc.text("score")
+    enc.i64(-7i64)
+    let wire = enc.finish()
+    let data: [u8] = wire.view_of()
+    let d = cbor.Decoder.standard(data)?
+    assert d.map(data)? == .Some(2u64)
+    assert d.text(data)? == "name"
+    assert d.text(data)? == "ada"
+    assert d.text(data)? == "score"
+    assert d.i64(data)? == -7i64
+    d.expect_end()?
+}

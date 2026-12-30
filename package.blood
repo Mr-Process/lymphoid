@@ -1,0 +1,13 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+Package {
+    name: "blood_valuematrix"
+    version: "0.1.0"
+    entry: "blood_valuematrix.main"
+    deps: [
+        Dep { name: "cbor", source: .Blood, caps: [] }
+        Dep { name: "msgpack", source: .Blood, caps: [] }
+        Dep { name: "toml", source: .Blood, caps: [] }
+    ]
+}

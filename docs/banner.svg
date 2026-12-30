@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="lymphoid — Same map, four encodings, four byte counts.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11051a"/>
+      <stop offset="1" stop-color="#210a30"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="220" fill="url(#bg)"/>
+    <g fill="none" stroke="#c084fc" opacity=".3" stroke-width="2"><circle cx="800" cy="70" r="22"/><circle cx="836" cy="150" r="22"/><circle cx="872" cy="70" r="22"/><circle cx="908" cy="150" r="22"/><circle cx="944" cy="70" r="22"/><circle cx="980" cy="150" r="22"/><circle cx="1016" cy="70" r="22"/><circle cx="1052" cy="150" r="22"/><circle cx="1088" cy="70" r="22"/><circle cx="1124" cy="150" r="22"/><circle cx="1160" cy="70" r="22"/></g>
+    <g transform="translate(48,54) scale(1.0)">
+      <rect width="112" height="112" rx="26" fill="#11051a"/>
+      <rect x="2" y="2" width="108" height="108" rx="24" fill="none" stroke="#c084fc" stroke-width="2" opacity=".35"/>
+      <path d="M56 18 L86 56 L56 94 L26 56 Z" fill="none" stroke="#c084fc" stroke-width="6" stroke-linejoin="round"/><path d="M56 40 L70 56 L56 72 L42 56 Z" fill="#c084fc"/>
+    </g>
+    <text x="196" y="112" fill="#ffffff" font-size="66" font-weight="700" font-family="Menlo, Monaco, Consolas, monospace">lymphoid</text>
+    <text x="200" y="158" fill="#e9d5ff" font-size="22" font-family="-apple-system, Helvetica, Arial, sans-serif">Same map, four encodings, four byte counts.</text>
+    <text x="200" y="190" fill="#c084fc" font-size="13" font-family="Menlo, Monaco, Consolas, monospace" letter-spacing="2">BLOOD 0.0.26 · MIT · v0.1.0</text>
+  </g>
+</svg>
